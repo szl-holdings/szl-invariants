@@ -1,5 +1,6 @@
 {
   "schema": "szl.hf-kernels/v1",
+  "variant_entrypoint": "root-and-nested",
   "$comment": "Consumed by .github/workflows/hf-kernel-publish.yml via scripts/szl_kernel_publish.py. This repository is the only source and the only writer of the kernel repo SZLHOLDINGS/szl-invariants and of its model-repo pointer twin.",
   "kernels": [
     {
