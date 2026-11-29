@@ -27,7 +27,10 @@ def smoke(kernel):
     wrong = {k: result.get(k) for k, v in expected.items() if result.get(k) != v}
     if wrong:
         raise AssertionError(f"selfcheck contract failed: {wrong}")
-    metadata = json.loads((Path(kernel.__file__).parent / "metadata.json").read_text(encoding="utf-8"))
+    package_dir = Path(kernel.__file__).parent
+    if package_dir.name in {"torch-cpu", "torch-universal"}:
+        package_dir = package_dir / "szl_invariants"
+    metadata = json.loads((package_dir / "metadata.json").read_text(encoding="utf-8"))
     if metadata["version"] != kernel.__version__ or result["version"] != kernel.__version__:
         raise AssertionError("package metadata.json, __version__ and selfcheck() disagree on the version")
     if metadata["trained_weights_present"] is not False or kernel.PROVENANCE["trained_weights_present"] is not False:
