@@ -25,6 +25,10 @@ or completeness of the underlying run history.
 
 Python lives under `torch-ext/szl_invariants/` (`__init__.py` is the package). Hub kernel: [`kernels/SZLHOLDINGS/szl-invariants`](https://huggingface.co/kernels/SZLHOLDINGS/szl-invariants), published from this repository by [`hf-kernel-publish`](.github/workflows/hf-kernel-publish.yml) (card source: [`hf/kernel-card.md`](hf/kernel-card.md)). The model repo [`SZLHOLDINGS/szl-invariants`](https://huggingface.co/SZLHOLDINGS/szl-invariants) only points to the kernel repo; it holds no loadable build.
 
+## Scope and data boundary
+
+The offline flywheel-lineage check checks the supplied export's consistency, not the authenticity or completeness of the underlying run history. The excerpt does not state a clinical or data-acceptance boundary; non-clinical status, PHI and patient-data restrictions, and synthetic-only status are UNKNOWN.
+
 ## What this is NOT
 
 - Not trained weights, not a LoRA
